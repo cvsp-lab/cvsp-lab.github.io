@@ -1,158 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>CVSP Lab · Project Pages</title>
   <meta name="description" content="Project pages of the Computer Vision and Signal Processing Lab @ Pusan National University." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%AC%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="images/logo/favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
   <style>
+    /* Tokens, nav and footer follow www.pnu-cvsp.com (assets/css/main.css). */
     :root {
-      --bg: #0d1117;
-      --bg-soft: #161b22;
-      --card: #161b22;
-      --card-hover: #1c2431;
-      --border: #2d333b;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-soft: rgba(88, 166, 255, .12);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --ink: #0b1a2e;
+      --muted: #5a6a80;
+      --line: #dde4ee;
+      --pnu: #0b4ea2;
+      --pnu-soft: #e6eefa;
+      --signal: #0fa3b8;
+      --hero-bg: #17335c;
+      --hero-ink: #e9f0fa;
+      --hero-muted: #c2d0e4;
+      --hero-signal: #3fd3e0;
+
+      --f-display: "Bricolage Grotesque", "IBM Plex Sans KR", system-ui, sans-serif;
+      --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+      --s-1: clamp(2.6rem, 6vw, 4.6rem);
       --radius: 14px;
+      --wrap: 1180px;
+      --shadow: 0 1px 2px rgba(11, 26, 46, .05), 0 8px 24px -12px rgba(11, 26, 46, .14);
+      color-scheme: light;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
+      color: var(--ink);
+      font: 400 1rem/1.65 var(--f-body);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
     }
-    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    a { color: var(--pnu); text-decoration: none; }
+    a:hover { color: var(--signal); }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+    h1, h2, h3 { font-family: var(--f-display); line-height: 1.12; letter-spacing: -.015em; margin: 0; text-wrap: balance; font-weight: 600; }
+    p { margin: 0; }
+    .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-    header.hero {
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(1200px 400px at 50% -10%, rgba(88,166,255,.10), transparent 70%);
+    .wrap {
+      max-width: var(--wrap);
+      margin-inline: auto;
+      padding-left: max(20px, env(safe-area-inset-left, 0px));
+      padding-right: max(20px, env(safe-area-inset-right, 0px));
     }
-    .hero-inner { padding: 56px 0 40px; }
+
     .eyebrow {
-      display: inline-block;
-      font-size: 13px;
-      letter-spacing: .12em;
+      font: 500 .75rem/1 var(--f-mono);
       text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      letter-spacing: .14em;
+      display: inline-flex; align-items: center; gap: .6em;
     }
-    h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
-    .subtitle { margin: 0; color: var(--muted); font-size: clamp(15px, 2.4vw, 18px); max-width: 640px; }
-    .hero-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 7px;
-      border: 1px solid var(--border);
-      padding: 9px 16px; border-radius: 999px;
-      font-size: 14px; font-weight: 500; color: var(--text);
-      transition: border-color .15s, background .15s, transform .15s;
-    }
-    .btn:hover { border-color: var(--accent); background: var(--accent-soft); }
-    .btn svg { width: 16px; height: 16px; }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
 
+    /* ---------- header (from pnu-cvsp.com) ---------- */
+    .site-header {
+      position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+      background: color-mix(in srgb, #ffffff 92%, transparent);
+      backdrop-filter: saturate(140%) blur(12px);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; }
+    .brand:hover { color: inherit; }
+    .brand-logo { height: 44px; width: auto; }
+    .site-nav { display: flex; align-items: center; gap: 4px; }
+    .site-nav a {
+      color: #3d4f68; font-size: .92rem; font-weight: 500;
+      padding: 8px 12px; border-radius: 8px; transition: color .15s, background .15s;
+    }
+    .site-nav a:hover, .site-nav a.is-active { color: var(--pnu); background: var(--pnu-soft); }
+
+    /* ---------- page head (same as the lab site's sub-pages) ---------- */
+    .page-head { background: var(--hero-bg); color: var(--hero-ink); padding-block: clamp(48px, 7vw, 84px) clamp(36px, 5vw, 56px); position: relative; overflow: hidden; }
+    .page-head::after {
+      content: ""; position: absolute; right: -80px; top: -120px; width: 420px; height: 320px; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(63,211,224,.28), transparent), radial-gradient(closest-side at 30% 70%, rgba(47,123,255,.35), transparent);
+      filter: blur(10px); transform: rotate(-18deg);
+    }
+    .page-head .wrap { display: grid; gap: 16px; position: relative; z-index: 1; }
+    .page-head .eyebrow { color: var(--hero-signal); }
+    .page-head h1 { font-size: var(--s-1); font-weight: 700; letter-spacing: -.03em; }
+    .page-head .lede { color: var(--hero-muted); max-width: 62ch; }
+    .hero-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+      font-weight: 600; font-size: .95rem; border: 1px solid transparent; transition: transform .15s, background .15s, color .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn svg { width: 16px; height: 16px; }
+    .btn-primary { background: var(--hero-signal); color: var(--hero-bg); }
+    .btn-primary:hover { background: #fff; color: var(--hero-bg); }
+    .btn-ghost { color: var(--hero-ink); border-color: rgba(233,240,250,.3); }
+    .btn-ghost:hover { color: var(--hero-ink); border-color: var(--hero-ink); }
+
+    /* ---------- project list ---------- */
+    main { padding-block: clamp(40px, 6vw, 72px); }
     .toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
-      padding: 28px 0 18px;
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 16px;
+      margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
     }
-    .toolbar h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-    .count { color: var(--accent); font-variant-numeric: tabular-nums; }
-    .search {
-      margin-left: auto; position: relative; min-width: 220px; flex: 0 1 300px;
-    }
+    .toolbar h2 { font-size: 1.4rem; }
+    .count { font-size: .8rem; color: var(--muted); font-weight: 400; }
+    .search { margin-left: auto; position: relative; min-width: 220px; flex: 0 1 300px; align-self: center; }
     .search input {
       width: 100%; padding: 9px 14px 9px 36px;
-      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 999px;
-      color: var(--text); font-size: 14px; outline: none;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+      color: var(--ink); font: 500 .88rem var(--f-body); outline: none;
       transition: border-color .15s;
     }
-    .search input:focus { border-color: var(--accent); }
+    .search input:focus { border-color: var(--pnu); }
+    @media (max-width: 640px) { .search { flex: 1 1 100%; margin-left: 0; } }
     .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--muted); }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 18px;
-      padding-bottom: 64px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 16px;
     }
     .card {
-      display: flex; flex-direction: column;
-      background: var(--card);
-      border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 22px;
-      transition: border-color .15s, background .15s, transform .15s;
+      padding: 20px;
+      transition: border-color .15s, box-shadow .15s, transform .15s;
     }
-    .card:hover { border-color: var(--accent); background: var(--card-hover); transform: translateY(-2px); }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .badge {
-      font-size: 12px; font-weight: 600; letter-spacing: .02em;
-      color: var(--accent); background: var(--accent-soft);
-      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
-    }
-    .badge.muted { color: var(--muted); background: rgba(139,148,158,.12); }
-    .repo-name { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .card h3 { margin: 0 0 auto; font-size: 17px; line-height: 1.35; letter-spacing: -.01em; }
-    .card-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-    .card-links a { font-size: 14px; font-weight: 500; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+    .card:hover { border-color: var(--pnu); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .venue-chip { font: 600 .78rem/1.25 var(--f-mono); color: var(--pnu); border: 1px solid currentColor; border-radius: 8px; padding: 6px 8px; white-space: nowrap; }
+    .venue-chip.muted { color: var(--muted); }
+    .repo-name { font: 400 .75rem var(--f-mono); color: var(--muted); }
+    .card h3 { margin-bottom: auto; font: 600 1.02rem/1.45 var(--f-body); letter-spacing: 0; color: var(--ink); }
+    .card-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .card-links a { font-size: .9rem; font-weight: 600; color: var(--pnu); display: inline-flex; align-items: center; gap: 6px; }
     .card-links a.secondary { color: var(--muted); }
-    .card-links a:hover { text-decoration: underline; }
+    .card-links a:hover { color: var(--signal); }
     .card-links svg { width: 15px; height: 15px; }
 
     .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 48px 0; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 48px;
-      color: var(--muted); font-size: 13px;
-      display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between;
-    }
-    footer a:hover { color: var(--accent); }
+    /* ---------- footer (from pnu-cvsp.com) ---------- */
+    .site-footer { background: #061325; color: var(--hero-muted); padding-block: 56px 28px; font-size: .9rem; }
+    .site-footer a { color: var(--hero-ink); }
+    .site-footer a:hover { color: var(--hero-signal); }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; }
+    .footer-id { display: grid; gap: 8px; }
+    .footer-logo { height: 56px; width: auto; margin-bottom: 8px; }
+    .footer-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin: 0; }
+    .footer-contact dt { font: 500 .7rem var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--hero-muted); }
+    .footer-contact dd { margin: 2px 0 0; }
+    .footer-base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(157,176,200,.15); font-size: .78rem; }
+    @media (max-width: 760px) { .footer-grid { grid-template-columns: minmax(0, 1fr); } }
 
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #ffffff; --bg-soft: #f6f8fa; --card: #ffffff; --card-hover: #f6f8fa;
-        --border: #d0d7de; --text: #1f2328; --muted: #656d76;
-        --accent: #0969da; --accent-soft: rgba(9,105,218,.10);
-      }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap hero-inner">
-      <span class="eyebrow">Pusan National University</span>
-      <h1>CVSP Lab · Project Pages</h1>
-      <p class="subtitle">Computer Vision &amp; Signal Processing Lab. A collection of project pages for our published and ongoing research.</p>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://www.pnu-cvsp.com/" aria-label="CVSP Lab home">
+        <img class="brand-logo" src="images/logo/cvsp-logo-dark.png" alt="CVSP Lab" width="573" height="137" />
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="https://www.pnu-cvsp.com/publications">Publications</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Project Pages</p>
+      <h1>Paper project pages</h1>
+      <p class="lede">Computer Vision &amp; Signal Processing Lab, Pusan National University. A collection of project pages for our published and ongoing research.</p>
       <div class="hero-links">
-        <a class="btn" href="https://www.pnu-cvsp.com" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg>
-          Lab Homepage
+        <a class="btn btn-primary" href="https://www.pnu-cvsp.com/publications">
+          Publications <span aria-hidden="true">→</span>
         </a>
-        <a class="btn" href="https://github.com/cvsp-lab" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0023.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+        <a class="btn btn-ghost" href="https://github.com/cvsp-lab" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.6 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.5 11.5 0 0023.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
           GitHub Org
         </a>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="wrap">
+  <main id="main" class="wrap">
     <div class="toolbar">
-      <h2>Projects <span class="count" id="count"></span></h2>
+      <h2>Projects <span class="count mono" id="count"></span></h2>
       <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="search" type="search" placeholder="Search by title, venue, repo…" autocomplete="off" aria-label="Search projects" />
       </div>
     </div>
@@ -160,9 +219,20 @@
     <div class="grid" id="grid"></div>
   </main>
 
-  <footer class="wrap">
-    <span>© CVSP Lab, Pusan National University</span>
-    <span>Hosted on <a href="https://github.com/cvsp-lab/cvsp-lab.github.io" target="_blank" rel="noopener">GitHub Pages</a> · <a href="https://paper.pnu-cvsp.com" target="_blank" rel="noopener">paper.pnu-cvsp.com</a></span>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-id">
+        <img class="footer-logo" src="images/logo/cvsp-logo-light.png" alt="CVSP Lab, Computer Vision &amp; Signal Processing" width="573" height="137" loading="lazy" />
+      </div>
+      <dl class="footer-contact">
+        <div><dt>Lab homepage</dt><dd><a href="https://www.pnu-cvsp.com/">www.pnu-cvsp.com</a></dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/cvsp-lab">github.com/cvsp-lab</a></dd></div>
+      </dl>
+    </div>
+    <div class="wrap footer-base">
+      <span>© <span id="year">2026</span> CVSP Lab, Pusan National University</span>
+      <span class="mono">35.2316° N, 129.0825° E</span>
+    </div>
   </footer>
 
   <script>
@@ -170,6 +240,8 @@
     // The curated list lives in projects.json — edit that file alone to add,
     // remove or reorder cards. See README.md for the field reference.
     const DATA_URL = "projects.json";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
 
     const DEFAULTS = {
       pageBase: "https://paper.pnu-cvsp.com",
@@ -219,7 +291,7 @@
       grid.innerHTML = list.map(function (p) {
         const page = pageUrl(p);
         const code = repoUrl(p);
-        const badgeClass = p.muted ? "badge muted" : "badge";
+        const badgeClass = p.muted ? "venue-chip muted" : "venue-chip";
 
         // Paper first, then Project Page, then Code. The leading link keeps
         // the accent colour; the rest are muted.
